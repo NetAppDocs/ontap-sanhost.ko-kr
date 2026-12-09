@@ -2,9 +2,9 @@
 sidebar: sidebar 
 permalink: hu-sles-16spx.html 
 keywords: host utilities, suse linux enterprise server 16,netapp, ontap, fcp, iscsi 
-summary: SUSE Linux Enterprise Server 16에 Linux Host Utilities를 설치하여 ONTAP LUN을 사용한 FCP 및 iSCSI 프로토콜 작업을 관리하십시오. 
+summary: SUSE Linux Enterprise Server 16.x에 Linux 호스트 유틸리티를 설치하여 ONTAP LUN을 사용한 FCP 및 iSCSI 프로토콜 작업을 관리하십시오. 
 ---
-= ONTAP 스토리지를 사용하여 FCP 및 iSCSI를 지원하도록 SUSE Linux Enterprise Server 16을 구성합니다.
+= ONTAP 스토리지와 함께 FCP 및 iSCSI용 SUSE Linux Enterprise Server 16.x 구성
 :hardbreaks:
 :toclevels: 1
 :allow-uri-read: 
@@ -16,7 +16,7 @@ summary: SUSE Linux Enterprise Server 16에 Linux Host Utilities를 설치하여
 
 
 [role="lead"]
-Linux Host Utilities 소프트웨어는 ONTAP 스토리지에 연결된 Linux 호스트를 위한 관리 및 진단 도구를 제공합니다. SUSE Linux Enterprise Server 16 호스트에 Linux Host Utilities를 설치하면 Host Utilities를 사용하여 ONTAP LUN으로 FCP 및 iSCSI 프로토콜 작업을 관리하는 데 도움을 받을 수 있습니다.
+Linux Host Utilities 소프트웨어는 ONTAP 스토리지에 연결된 Linux 호스트를 위한 관리 및 진단 툴을 제공합니다. SUSE Linux Enterprise Server 16.x 호스트에 Linux Host Utilities를 설치하면 ONTAP LUN을 사용한 FCP 및 iSCSI 프로토콜 작업을 관리하는 데 도움이 되는 Host Utilities를 사용할 수 있습니다.
 
 
 
@@ -54,7 +54,7 @@ NOTE: Linux Host Utilities를 설치해도 Linux 호스트의 호스트 시간 �
 [[step-3-confirm-the-multipath-configuration-for-your-host]]
 == 3단계: 호스트의 다중 경로 구성을 확인합니다
 
-SUSE Linux Enterprise Server 16에서 멀티패싱을 사용하여 ONTAP LUN을 관리할 수 있습니다.
+SUSE Linux Enterprise Server 16.x에서는 멀티패싱을 사용하여 ONTAP LUN을 관리할 수 있습니다.
 
 호스트에 대한 다중 경로가 올바르게 구성되었는지 확인하려면 파일이 정의되었는지 `/etc/multipath.conf`, ONTAP LUN에 대해 NetApp 권장 설정이 구성되어 있는지 확인하십시오.
 
@@ -199,14 +199,14 @@ AFF 또는 FAS 구성에는 우선 순위가 높거나 낮은 두 개의 경로 
 [listing]
 ----
 # multipath -ll
-3600a09803831347657244e527766394e dm-5 NETAPP,LUN C-Mode
-size=80G features='3 queue_if_no_path pg_init_retries 50' hwhandler='1 alua' wp=rw
-|-+- policy='service-time 0' prio=50 status=active
-| |- 3:0:3:0    sdd  8:48    active ready running
-| |- 3:0:4:0    sdx  65:112  active ready running
-`-+- policy='service-time 0' prio=10 status=enabled
-  |- 14:0:2:0   sdfk 130:96  active ready running
-  `- 14:0:5:0   sdgz 132:240 active ready running
+3600a09803831397a512b596a704a7448 dm-40 NETAPP,LUN C-Mode
+size=5.0G features='3 queue_if_no_path pg_init_retries 50' hwhandler='1 alua' wp=rw
+`-+- policy='service-time 0' prio=50 status=active
+  |- 12:0:0:38 sdek 128:192 active ready running
+  |- 13:0:0:38 sdep 129:16  active ready running
+  |- 14:0:0:38 sdfb 129:208 active ready running
+  `- 11:0:0:38 sdfc 129:224 active ready running
+
 ----
 =====
 --
@@ -236,7 +236,7 @@ rpm -qa | grep open-iscsi
 +
 [listing]
 ----
-open-iscsi-2.1.11-160000.2.2.x86_64
+open-iscsi-2.1.12-160100.2.1.x86_64
 ----
 .  `/etc/iscsi/initiatorname.iscsi` 파일에 있는 iSCSI 이니시에이터 노드 이름을 확인하십시오.
 +
@@ -278,19 +278,21 @@ $systemctl status iscsid
 [listing]
 ----
 ● iscsid.service - Open-iSCSI
-     Loaded: loaded (/usr/lib/systemd/system/iscsid.service; enabled; preset: disabled)
-     Active: active (running) since Tue 2025-12-02 11:36:21 EST; 2 weeks 1 day ago
+     Loaded: loaded (/usr/lib/systemd/system/iscsid.service; disabled; preset: disabled)
+     Active: active (running) since Tue 2026-11-03 01:17:30 EST; 23h ago
+ Invocation: d503972145084d42b343f43a570979d5
 TriggeredBy: ● iscsid.socket
        Docs: man:iscsid(8)
              man:iscsiuio(8)
-             man:iscsiadm(8)
-   Main PID: 2263 (iscsid)
+             man:isc
+siadm(8)
+   Main PID: 5730 (iscsid)
      Status: "Ready to process requests"
-      Tasks: 1 (limit: 816061)
-     Memory: 18.5M
-        CPU: 14.480s
+      Tasks: 1
+        CPU: 291ms
      CGroup: /system.slice/iscsid.service
-             └─2263 /usr/sbin/iscsid -f -d2
+             └─5730 /sbin/iscsid -f
+
 ----
 ====
 . iSCSI 타겟을 검색합니다.
