@@ -2358,8 +2358,6 @@ FC 드라이버 바인딩이 에서 변경됩니다<block ref="b9ca0a083600812be
   <block id="63c3f0dce3adfd21858e4906af8b540e" category="cell">ONTAP 버전 9.9.1에서 NVMe/FC 프로토콜을 사용할 때 ONTAP 노드가 작동하지 않습니다</block>
   <block id="75fe6ffd14185a732fe5c93e3655894f" category="cell">ONTAP 9.9.1에서는 NVMe "abort" 명령에 대한 지원이 도입되었습니다. ONTAP가 파트너 명령을 기다리는 NVMe 융합 명령을 중단하기 위한 "abort" 명령을 수신하면 ONTAP 노드 중단이 발생합니다. 이 문제는 NVMe 융합 명령(예: ESX)과 파이버 채널(FC) 전송을 사용하는 호스트에서만 발견됩니다.</block>
   <block id="8f0a705220613d95434cdb5a4fcab23b" category="paragraph">Linux VM이 vSphere 8.x 이상을 실행하고 가상 NVMe(vNVMe) 어댑터를 사용하는 경우 vNVMe 재시도 작업이 기본적으로 비활성화되어 있어 I/O 오류가 발생합니다. 모든 경로 다운(APD) 또는 과도한 I/O 부하 시 이전 커널을 실행하는 Linux VM에서 중단을 방지하기 위해 VMware는 vNVMe 재시도 작업을 비활성화하는 튜닝 가능한 "VSCSIDisableNvmeRetry"를 도입했습니다.</block>
-  <block id="439f9f6575b13433a06a0706d7693a1a" category="list-text">RHEL 10.1부터 기본 iopolicy는 queue-depth입니다.</block>
-  <block id="729803330c2c3ddc5602fa6a32ed6680" category="paragraph">다음 예시 출력은 NVMe/FC를 사용하는 AFF, FAS, ASA 시스템 및 ASA r2 시스템을 위한 2노드 ONTAP 컨트롤러에서 호스팅되는 네임스페이스를 보여줍니다.</block>
   <block id="457f54f6cefd10b25a3bedd3ee0e4fa3" category="example-title">AFF, FAS 및 ASA 예시 출력 표시</block>
   <block id="4cbc3c8523dd8f70db284b7defb44454" category="paragraph">다음 예시 출력은 NVMe/TCP를 사용하는 AFF, FAS, ASA 시스템 및 ASA r2 시스템을 위한 2노드 ONTAP 컨트롤러에서 호스팅되는 네임스페이스를 보여줍니다.</block>
   <block id="88694bea2b4bb7ab31183cf89c0abc9a" category="open-title">Oracle Linux 호스트</block>
@@ -2420,7 +2418,6 @@ FC 드라이버 바인딩이 에서 변경됩니다<block ref="b9ca0a083600812be
   <block id="7fdeebee493b9a3e417668ecac67c728" category="paragraph">NVMe over Fabrics(NVMe-oF)를 사용한 호스트 구성에서 지원되는 기능은 ONTAP 및 Oracle Linux 버전에 따라 다릅니다.</block>
   <block id="b4979b8a9257fbc55c7cf680ad6bbf80" category="cell">NVMe/FC 및 NVMe/TCP는 ASA r2 시스템에서 최적화된 모든 경로를 보고합니다.</block>
   <block id="11b1dc19c767a0b45a9e30a60b2b5afc" category="paragraph">NVMe over Fabrics(NVMe-oF)를 사용한 호스트 구성에서 지원되는 기능은 ONTAP 및 Proxmox 버전에 따라 다릅니다.</block>
-  <block id="25aca67f3cb7f286630b231a00c56019" category="paragraph">RHEL 10.0에서 기본 iopolicy는 라운드 로빈 방식이지만, queue-depth를 구성 가능한 옵션으로 사용할 수 있습니다. RHEL 10.0을 사용 중인 경우 udev 규칙 파일을 수정하여 iopolicy를 queue-depth로 변경할 수 있습니다.</block>
   <block id="60b443dae63268022d6d8cb29a7515ea" category="paragraph">NVMe over Fabrics(NVMe-oF)를 사용한 호스트 구성에서 지원되는 기능은 ONTAP 및 RHEL 버전에 따라 다릅니다.</block>
   <block id="c5b4acb51d8f8e0f3d63059f404108e9" category="paragraph">NVMe over Fabrics(NVMe-oF)를 사용한 호스트 구성에서 지원되는 기능은 ONTAP 및 Rocky Linux 버전에 따라 다릅니다.</block>
   <block id="f5d5b6b76188147e08fc97838c63aedb" category="paragraph">NVMe over Fabrics(NVMe-oF)를 사용한 호스트 구성에서 지원되는 기능은 ONTAP 및 SUSE Linux Enterprise Server 버전에 따라 다릅니다.</block>
@@ -2485,7 +2482,6 @@ FC 드라이버 바인딩이 에서 변경됩니다<block ref="b9ca0a083600812be
   <block id="e6b48bcfb6f38c19b1d9f9b46825750b" category="doc">ONTAP 스토리지용 NVMe/FC를 사용하여 Windows Server 2019 구성</block>
   <block id="054bbd1c65edaf2cf2b1789f41c702f0" category="doc">ONTAP 스토리지용 SAN 호스트 구성에 대해 알아보십시오</block>
   <block id="2b965faf8670edf168c87cc3e4cd7f22" category="doc">Linux 호스트에서 ONTAP 스토리지를 사용하는 NVMe-oF 문제 해결</block>
-  <block id="108d95e5dc2ef949553c9a0fafc69b42" category="sidebar">SAN Tollkit에 대해 알아보십시오</block>
   <block id="99d9fff5cb102bc1af76475056d30628" category="sidebar">FCP 및 iSCSI 구성에 대해 알아보기</block>
   <block id="2577436e0a1529b400f7af13bf054dd3" category="sidebar">NVMe-oF 구성에 대해 알아보기</block>
   <block id="e00f09f4cda9392c891c49988b80edc8" category="sidebar">SLES-FCP</block>
@@ -2562,4 +2558,10 @@ FC 드라이버 바인딩이 에서 변경됩니다<block ref="b9ca0a083600812be
   <block id="95647bc5c51bb9d54e8e2a3ed973cae0" category="summary">Windows Server 2022를 실행하는 호스트에서 ONTAP 네임스페이스와 함께 작동하도록 NVMe over Fibre Channel(NVMe/FC)을 구성할 수 있습니다.</block>
   <block id="e2394397c76bfb1826c11c873154b1a9" category="summary">ONTAP 네임스페이스를 사용하는 Windows Server 2025용 NVMe/FC 호스트 구성.</block>
   <block id="1df3e24f3b842b072224fecdb054876d" category="paragraph">Windows Server 2025를 실행하는 호스트에서 ONTAP 네임스페이스와 함께 작동하도록 NVMe over Fibre Channel(NVMe/FC)을 구성할 수 있습니다.</block>
+  <block id="1d630254d2c5367f0b0576a10d6ac199" category="paragraph">기본 iopolicy는 RHEL 10.x 릴리스에 따라 다릅니다:</block>
+  <block id="308de3ecc72ccc9e836a5545898b655d" category="list-text">RHEL 10.1부터 기본 iopolicy는 <block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>입니다.</block>
+  <block id="b67eadb59a4160d817c30976cc35992c" category="list-text">RHEL 10.0에서 기본 iopolicy는 <block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>이지만, <block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>은(는) 구성 가능한 옵션으로 사용할 수 있습니다.</block>
+  <block id="58e3e8e4b74968595e295f10fb7ee4c0" category="listing-title">RHEL 10.1 이상</block>
+  <block id="f50ad339a2fcf7aedfe431f3ae3ef107" category="listing-title">RHEL 10.0</block>
+  <block id="8b6ddde590b02c9283e66c1085fa1c89" category="admonition">RHEL 10.1 이상 버전의 기본 iopolicy는 <block ref="f63d19812a9885e12a84d9c2748b701f" prefix=" " category="inline-code"></block>입니다. RHEL 10.0의 기본 iopolicy는 <block ref="7b6d85eaafedeee6d733437bf856da7e" prefix=" " category="inline-code"></block>입니다.</block>
 </blocks>
