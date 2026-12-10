@@ -63,7 +63,7 @@ SAN 구성에 따라 호스트는 ASA, AFF 또는 FAS 구성을 사용하여 ONT
 
 +
 
-NOTE: 권장되는 MPIO 정책은 부분집합을 사용하는 라운드 로빈 방식입니다.
+NOTE: 권장되는 MPIO 정책은 최소 큐 깊이입니다.
 
 +
 [role="tabbed-block"]
@@ -79,7 +79,7 @@ ASA 구성에는 단일 우선순위를 갖는 활성/최적화된 경로 그룹
 ----
 C:\TOOLS>mpclaim -s -d 13
 
-MPIO Disk13: 04 Paths, Round Robin with Subset, Symmetric Access
+MPIO Disk13: 04 Paths, Least Queue Depth, Symmetric Access
     Controlling DSM: Microsoft DSM
     SN: 600A09803831397A545D586E362D2F54
     Supported Load Balance Policies: FOO RR RRWS LQD WP LB
@@ -117,7 +117,7 @@ AFF 또는 FAS 구성에는 우선순위가 다른 두 그룹의 경로가 있�
 ----
 C:\Windows\system32>mpclaim -s -d 0
 
-MPIO Disk0: 04 Paths, Round Robin with Subset, Implicit Only
+MPIO Disk0: 04 Paths, Least Queue Depth, Implicit Only
     Controlling DSM: Microsoft DSM
     SN: 600A0980383136724D5D546931437933
     Supported Load Balance Policies: FOO RRWS LQD WP LB
